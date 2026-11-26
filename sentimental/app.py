@@ -1,17 +1,15 @@
 
 import streamlit as st
 import joblib
+from pathlib import Path
 
-# Page configuration
-st.set_page_config(
-    page_title="Sentiment Analysis",
-    page_icon="🍽️",
-    layout="centered"
-)
+# Get the current app directory
+BASE_DIR = Path(__file__).resolve().parent
 
 # Load model and vectorizer
-model = joblib.load("sentiment_model.pkl")
-vectorizer = joblib.load("sentiment_vectorizer.pkl")
+model = joblib.load(BASE_DIR / "sentiment_model.pkl")
+vectorizer = joblib.load(BASE_DIR / "sentiment_vectorizer.pkl")
+
 
 # Initialize session state
 if "prediction" not in st.session_state:
